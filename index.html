@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>টোটো বুকিং অ্যাপ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #2b7a78;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+    }
+    .container {
+      margin: 20px auto;
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2b7a78;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #205e5c;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🚖 টোটো বুকিং অ্যাপ
+  </header>
+
+  <div class="container">
+    <h2>টোটো বুক করুন</h2>
+    <form id="bookingForm">
+      <label>যাত্রার স্থান:</label>
+      <input type="text" id="from" placeholder="যেখান থেকে উঠবেন" required>
+
+      <label>গন্তব্য:</label>
+      <input type="text" id="to" placeholder="যেখানে যাবেন" required>
+
+      <label>যাত্রী সংখ্যা:</label>
+      <select id="passengers">
+        <option value="1">১ জন</option>
+        <option value="2">২ জন</option>
+        <option value="3">৩ জন</option>
+        <option value="4">৪ জন</option>
+      </select>
+
+      <button type="submit">বুক করুন</button>
+    </form>
+
+    <p id="message" class="success"></p>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let from = document.getElementById("from").value;
+      let to = document.getElementById("to").value;
+      let passengers = document.getElementById("passengers").value;
+
+      document.getElementById("message").innerText =
+        `✅ টোটো বুকিং সম্পন্ন!\nযাত্রার স্থান: ${from}\nগন্তব্য: ${to}\nযাত্রী: ${passengers} জন`;
+    });
+  </script>
+</body>
+</html>
